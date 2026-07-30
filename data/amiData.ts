@@ -3,6 +3,7 @@
 // 2. Tilsed et al. (2016) - ESTES Guidelines (European Journal of Trauma and Emergency Surgery)
 // 3. Cui et al. (2025) - Tricky AMI Review (Gastroenterology Report)
 // 4. Suzuki et al. (2020) - Recanalization via direct stenting before bowel resection (Int J Surgery Case Reports)
+// 5. Jeevaratnam et al. (2024) - ROMS: Case Report and Literature Review (Annals of Vascular Surgery)
 
 export const articles = [
   {
@@ -44,7 +45,7 @@ export const articles = [
   {
     id: "suzuki-2020",
     title: "Recanalization Using Direct Stenting Before Bowel Resection for Acute-on-Chronic SMA Occlusion: A Case Report",
-    shortTitle: "Suzuki 2020 Case Report",
+    shortTitle: "Suzuki 2020 — Endovascular-First",
     authors: "Suzuki T, Murata S, Tsunoyama T, Kitamura M.",
     journal: "International Journal of Surgery Case Reports",
     year: 2020,
@@ -52,6 +53,18 @@ export const articles = [
     type: "Case Report",
     summary:
       "A 79-year-old man with acute-on-chronic mesenteric ischemia (ACMI) presented with periumbilical pain, portal venous gas, and complete SMA occlusion. Endovascular recanalization via direct stenting (6mm × 80mm LifeStent) was performed BEFORE laparotomy. Puncture-to-recanalization time was 59 minutes. Subsequent laparotomy revealed 60cm of ischemic bowel which was resected. Second-look operation at 48h required no further resection. Direct stenting without predilation saved time and reduced distal embolization risk. Demonstrates that revascularization-first strategy can minimize bowel resection extent in ACMI.",
+  },
+  {
+    id: "jeevaratnam-2024",
+    title: "Retrograde Open Mesenteric Stenting: A Case Report and Literature Review",
+    shortTitle: "Jeevaratnam 2024 — ROMS Hybrid",
+    authors: "Jeevaratnam S, Farres H, Polania-Sandoval C, Claudio-Medina Y, Morales-Arroyo H, Erben Y.",
+    journal: "Annals of Vascular Surgery — Brief Reports and Innovations",
+    year: 2024,
+    doi: "https://doi.org/10.1016/j.avsurg.2024.100319",
+    type: "Case Report + Literature Review",
+    summary:
+      "A 63-year-old woman with severe vascular occlusive disease and acute-on-chronic mesenteric ischemia underwent ROMS after antegrade approaches were anatomically impossible. Literature review of 6 studies (210 patients) showed 92.9% technical success, 4.3% conversion to bypass, and 29.5% 30-day mortality. ROMS is ideal when laparotomy is already required for bowel assessment, or when antegrade endovascular access is not feasible due to severe aortic/iliac disease.",
   },
 ];
 
@@ -417,12 +430,13 @@ export const anatomy = {
 };
 
 export const caseInsight = {
-  title: "Revascularization First, Laparotomy Second: The ACMI Strategy",
+  title: "Endovascular-First Strategy: Recanalize Before Laparotomy",
   source: "Suzuki et al. (2020) — International Journal of Surgery Case Reports",
+  approach: "Endovascular-First (Antegrade)",
   scenario:
     "A 79-year-old man presented with 6 hours of periumbilical pain, rigidity, guarding, and rebound tenderness. History of recurrent postprandial dull epigastric pain (chronic mesenteric ischemia symptoms). CT showed portal venous gas and complete SMA occlusion — acute-on-chronic mesenteric ischemia (ACMI) with suspected bowel necrosis.",
   keyDecision:
-    "Endovascular recanalization was performed BEFORE laparotomy — reversing the traditional sequence of 'operate first, revascularize later'.",
+    "Endovascular recanalization was performed BEFORE laparotomy — reversing the traditional sequence of 'operate first, revascularize later'. The goal: restore blood flow to borderline ischemic bowel before surgical assessment, potentially reducing resection extent.",
   procedure: [
     { step: "Celiac angiography", detail: "Revealed collateral vessels from celiac artery to distal SMA (confirming chronic occlusion with collateral formation)" },
     { step: "Guidewire traversal", detail: "0.035-inch Terumo guidewire advanced through the chronic SMA occlusion" },
@@ -457,8 +471,126 @@ export const caseInsight = {
   outcome:
     "Patient survived. 60cm resected at initial laparotomy. Second-look at 48h: no further resection needed, anastomosis performed. Discharged on dual antiplatelet therapy (aspirin + clopidogrel) for in-stent restenosis prevention.",
   protocol: {
-    drug: "6mm × 80mm LifeStent Solo (self-expanding stent)",
+    device: "6mm × 80mm LifeStent Solo (self-expanding stent)",
     timeToRecanalization: "59 minutes (puncture to recanalization)",
     anticoagulation: "Dual antiplatelet: aspirin 100mg daily + clopidogrel 75mg daily",
   },
+};
+
+export const romsData = {
+  title: "Hybrid Approach: Retrograde Open Mesenteric Stenting (ROMS)",
+  source: "Jeevaratnam et al. (2024) — Annals of Vascular Surgery",
+  approach: "Hybrid (Open + Retrograde Endovascular)",
+  scenario:
+    "A 63-year-old woman with severe vascular occlusive disease (45-year smoking history, CAD, PAD, diabetes, hypertension) presented with acute-on-chronic mesenteric ischemia. Prior surgeries included CERAB with occluded right iliac limb, left-to-right fem-fem bypass, and left external iliac stenting. CT showed pneumoperitoneum, severe SMA stenosis with celiac and IMA occlusion, and severe aortic calcification. Antegrade approaches were anatomically impossible.",
+  keyDecision:
+    "ROMS was performed during a second-look laparotomy — combining open abdominal exploration for bowel assessment with retrograde endovascular stenting through the exposed SMA. This hybrid approach is ideal when laparotomy is already required AND antegrade endovascular access is not feasible.",
+  procedure: [
+    { step: "Exploratory laparotomy", detail: "General Surgery found adhesion bands which were released; no bowel perforation. Temporary closure for second-look within 24h." },
+    { step: "Second-look laparotomy", detail: "No bowel discontinuity found. Vascular Surgery team proceeded with ROMS." },
+    { step: "SMA exposure", detail: "SMA exposed and vessel loops placed around its branches" },
+    { step: "Bovine pericardium patch", detail: "SMA patched with bovine pericardium due to very small caliber (rather than great saphenous vein harvest)" },
+    { step: "Retrograde stenting", detail: "6mm Viabahn VBX stent (Gore Medical) deployed via micro-puncture access through the patched SMA, over a V18 wire. Stent placed proximal to replaced hepatic artery." },
+    { step: "Doppler confirmation", detail: "Doppler ultrasound confirmed patency of all distal SMA branches" },
+    { step: "Postoperative course", detail: "Tube feeds started POD1, extubated POD3, discharged POD8. Post-op CTA showed patent stent." },
+  ],
+  insights: [
+    {
+      title: "Laparotomy + stenting in one operation",
+      text: "ROMS combines the advantage of direct bowel viability assessment with endovascular revascularization — no need for a separate endovascular procedure or aortic clamping. Operative time is shorter than open bypass (281 vs 332 minutes).",
+    },
+    {
+      title: "When antegrade access fails",
+      text: "ROMS is the fallback when femoral, brachial, or subclavian approaches are blocked by severe aortic/iliac calcification or occlusion. In this case, right arm access risked neurovascular embolic stroke, femoral access was blocked by iliac occlusion and severe aortic calcium, and left subclavian was occluded.",
+    },
+    {
+      title: "Avoids prosthetic bypass in contaminated field",
+      text: "When bowel is compromised, the surgical field may be contaminated. ROMS avoids placing prosthetic bypass grafts in this setting — a significant advantage over open surgical bypass.",
+    },
+    {
+      title: "Bovine pericardium patch for small-caliber SMA",
+      text: "When the SMA is very small, a bovine pericardium patch angioplasty can enlarge the vessel before retrograde stent access — a technical innovation for challenging anatomy.",
+    },
+    {
+      title: "Literature review evidence",
+      text: "Across 6 studies and 210 patients: technical success 90.7–92.9%, conversion to bypass 4.3–7.2%, 30-day mortality 23.7–29.5% (34.2% for AMI specifically). Primary patency at 1 year: 51.4–92%. One-year survival: 50–70%.",
+    },
+  ],
+  outcome:
+    "No in-hospital complications. Tube feeds POD1, extubated POD3, discharged POD8. Post-op CTA confirmed patent stent. Patient survived.",
+  protocol: {
+    device: "6mm Viabahn VBX stent (Gore Medical) + bovine pericardium patch angioplasty",
+    access: "Retrograde via exposed SMA at laparotomy",
+    anticoagulation: "Systemic heparinization intraoperatively; post-discharge antiplatelet regimen",
+  },
+  literatureReview: {
+    totalPatients: 210,
+    studies: 6,
+    technicalSuccessSMA: "90.7%",
+    technicalSuccessCeliacSMA: "92.9%",
+    conversionToBypassSMA: "7.2%",
+    conversionToBypassCeliacSMA: "4.3%",
+    mortality30DaySMA: "23.7%",
+    mortality30DayCeliacSMA: "29.5%",
+    mortalityAMI: "34.2%",
+    primaryPatency1Year: "51.4–92%",
+    oneYearSurvival: "50–70%",
+  },
+};
+
+export const approachComparison = {
+  title: "When to Choose: Endovascular-First vs ROMS",
+  intro:
+    "Both approaches address the same problem — restoring SMA blood flow in AMI — but they differ fundamentally in sequence, access, and indication. The choice depends on anatomy, disease severity, and whether laparotomy is required.",
+  approaches: [
+    {
+      name: "Endovascular-First (Antegrade)",
+      source: "Suzuki et al. 2020",
+      bestFor: [
+        "ACMI with chronic SMA occlusion where collaterals are insufficient",
+        "No peritonitis (or early peritonitis) — bowel viability not yet lost",
+        "Feasible femoral or brachial antegrade access",
+        "Goal: restore flow BEFORE laparotomy to minimize resection",
+      ],
+      advantages: [
+        "Recanalization before laparotomy may salvage borderline bowel",
+        "Minimally invasive — no laparotomy for recanalization step",
+        "Direct stenting without predilation saves time (59 min in case)",
+        "Less distal embolization risk with direct stenting",
+      ],
+      disadvantages: [
+        "Cannot assess bowel viability during revascularization",
+        "Requires feasible antegrade vascular access (femoral/brachial)",
+        "If bowel is already necrotic, time spent on endovascular may delay resection",
+        "Chronic occlusions may be difficult to cross antegrade",
+      ],
+      keyMetric: "59 min puncture-to-recanalization; 0cm additional resection at second-look",
+    },
+    {
+      name: "ROMS (Hybrid Retrograde)",
+      source: "Jeevaratnam et al. 2024",
+      bestFor: [
+        "Laparotomy already required for peritonitis or bowel assessment",
+        "Antegrade access impossible (severe aortic/iliac calcification, subclavian occlusion)",
+        "Need to visually confirm bowel viability during revascularization",
+        "Contaminated field where prosthetic bypass is contraindicated",
+      ],
+      advantages: [
+        "Direct bowel assessment in the same operation",
+        "No aortic clamping needed — shorter operative time than bypass",
+        "Avoids prosthetic bypass in contaminated field",
+        "Works when all antegrade approaches are blocked",
+        "Can patch small-caliber SMA before stenting",
+      ],
+      disadvantages: [
+        "Requires laparotomy (open abdomen)",
+        "Bowel already exposed — revascularization happens after visual assessment, not before",
+        "Stent complications: migration, occlusion, kinking, SMA dissection",
+        "Primary patency variable (51.4–92% at 1 year)",
+      ],
+      keyMetric: "90.7–92.9% technical success; 23.7–29.5% 30-day mortality; 50–70% 1-year survival",
+    },
+  ],
+  decisionGuide:
+    "Choose Endovascular-First when the patient does NOT have overt peritonitis and antegrade access is feasible — the goal is to restore flow before surgery to minimize resection. Choose ROMS when laparotomy is already mandated by peritonitis or when antegrade endovascular access is anatomically impossible — the hybrid approach lets you assess bowel and revascularize in one operation. In centers with hybrid OR capability, ROMS may be preferred for AMI with peritonitis, while endovascular-first suits ACMI without established necrosis.",
 };

@@ -8,10 +8,12 @@ import ClinicalSection from "@/components/ClinicalSection";
 import DiagnosisSection from "@/components/DiagnosisSection";
 import ManagementSection from "@/components/ManagementSection";
 import EndovascularSection from "@/components/EndovascularSection";
+import CaseInsightSection from "@/components/CaseInsightSection";
+import RomsSection from "@/components/RomsSection";
+import ComparisonSection from "@/components/ComparisonSection";
 import OutcomesSection from "@/components/OutcomesSection";
 import IIRSection from "@/components/IIRSection";
 import AnatomySection from "@/components/AnatomySection";
-import CaseInsightSection from "@/components/CaseInsightSection";
 import ReferencesSection from "@/components/ReferencesSection";
 import Footer from "@/components/Footer";
 
@@ -25,7 +27,9 @@ export default function Home() {
     { id: "diagnosis", label: "Diagnosis" },
     { id: "management", label: "Management" },
     { id: "endovascular", label: "Endovascular" },
-    { id: "case-insight", label: "Case Insight" },
+    { id: "case-insight", label: "Endovascular-First" },
+    { id: "roms", label: "ROMS Hybrid" },
+    { id: "comparison", label: "Comparison" },
     { id: "outcomes", label: "Outcomes" },
     { id: "iir", label: "IIR Injury" },
     { id: "anatomy", label: "Anatomy" },
@@ -68,6 +72,8 @@ export default function Home() {
           <ManagementSection />
           <EndovascularSection />
           <CaseInsightSection />
+          <RomsSection />
+          <ComparisonSection />
           <OutcomesSection />
           <IIRSection />
           <AnatomySection />
