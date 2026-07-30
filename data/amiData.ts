@@ -1,7 +1,8 @@
-// Data extracted from 3 articles on Acute Mesenteric Ischemia:
+// Data extracted from 4 articles on Acute Mesenteric Ischemia:
 // 1. Bala et al. (2022) - WSES Updated Guidelines (World Journal of Emergency Surgery)
 // 2. Tilsed et al. (2016) - ESTES Guidelines (European Journal of Trauma and Emergency Surgery)
 // 3. Cui et al. (2025) - Tricky AMI Review (Gastroenterology Report)
+// 4. Suzuki et al. (2020) - Recanalization via direct stenting before bowel resection (Int J Surgery Case Reports)
 
 export const articles = [
   {
@@ -39,6 +40,18 @@ export const articles = [
     type: "Review Article",
     summary:
       "Comprehensive review synthesizing current understanding of AMI pathogenesis, emphasizing four principal etiologies, diagnostic challenges, CTA as gold standard, and emerging endovascular therapies. Covers ischemia-reperfusion injury mechanisms and multi-disciplinary treatment approaches.",
+  },
+  {
+    id: "suzuki-2020",
+    title: "Recanalization Using Direct Stenting Before Bowel Resection for Acute-on-Chronic SMA Occlusion: A Case Report",
+    shortTitle: "Suzuki 2020 Case Report",
+    authors: "Suzuki T, Murata S, Tsunoyama T, Kitamura M.",
+    journal: "International Journal of Surgery Case Reports",
+    year: 2020,
+    doi: "https://doi.org/10.1016/j.ijscr.2020.02.040",
+    type: "Case Report",
+    summary:
+      "A 79-year-old man with acute-on-chronic mesenteric ischemia (ACMI) presented with periumbilical pain, portal venous gas, and complete SMA occlusion. Endovascular recanalization via direct stenting (6mm × 80mm LifeStent) was performed BEFORE laparotomy. Puncture-to-recanalization time was 59 minutes. Subsequent laparotomy revealed 60cm of ischemic bowel which was resected. Second-look operation at 48h required no further resection. Direct stenting without predilation saved time and reduced distal embolization risk. Demonstrates that revascularization-first strategy can minimize bowel resection extent in ACMI.",
   },
 ];
 
@@ -401,4 +414,51 @@ export const anatomy = {
   stenosisThreshold: "Mesenteric artery stenosis >70% augments collateral circulation and flow rates",
   vulnerability: "Jejunal vasculature (fewer arcades, longer straight arteries) is more susceptible than ileal networks",
   colonicResistance: "Colonic mucosa shows greater ischemic resistance but limited regenerative capacity",
+};
+
+export const caseInsight = {
+  title: "Revascularization First, Laparotomy Second: The ACMI Strategy",
+  source: "Suzuki et al. (2020) — International Journal of Surgery Case Reports",
+  scenario:
+    "A 79-year-old man presented with 6 hours of periumbilical pain, rigidity, guarding, and rebound tenderness. History of recurrent postprandial dull epigastric pain (chronic mesenteric ischemia symptoms). CT showed portal venous gas and complete SMA occlusion — acute-on-chronic mesenteric ischemia (ACMI) with suspected bowel necrosis.",
+  keyDecision:
+    "Endovascular recanalization was performed BEFORE laparotomy — reversing the traditional sequence of 'operate first, revascularize later'.",
+  procedure: [
+    { step: "Celiac angiography", detail: "Revealed collateral vessels from celiac artery to distal SMA (confirming chronic occlusion with collateral formation)" },
+    { step: "Guidewire traversal", detail: "0.035-inch Terumo guidewire advanced through the chronic SMA occlusion" },
+    { step: "Sheath placement", detail: "Destination guiding sheath placed via Amplatz Super Stiff exchange wire" },
+    { step: "Direct stenting", detail: "6mm × 80mm LifeStent Solo deployed WITHOUT predilation — saves time and reduces distal embolization risk" },
+    { step: "Recanalization achieved", detail: "Puncture-to-recanalization time: 59 minutes" },
+    { step: "Laparotomy", detail: "60cm ischemic bowel (jejunum to ileum) resected without anastomosis; open abdomen management" },
+    { step: "Second-look (48h)", detail: "No further resection needed — bowel anastomosis performed" },
+  ],
+  insights: [
+    {
+      title: "Revascularize before resecting",
+      text: "Performing endovascular recanalization prior to laparotomy restores blood flow to borderline ischemic bowel, potentially reducing the extent of resection. In this case, only 60cm required resection and the second-look needed no additional bowel removal.",
+    },
+    {
+      title: "Direct stenting > predilation",
+      text: "Direct stenting without predilation saves critical time to recanalization and reduces the risk of distal embolization — a key concern when manipulating chronic occlusions where thrombus may be present.",
+    },
+    {
+      title: "Differentiate acute vs acute-on-chronic",
+      text: "ACMI patients have established collaterals from chronic occlusion, but symptomatic CMI means collaterals are insufficient. Revascularization is still necessary — the collateral supply alone cannot meet metabolic demands. The differential diagnosis between acute and acute-on-chronic occlusion determines the revascularization method (stenting/bypass vs embolectomy).",
+    },
+    {
+      title: "Open abdomen for viability reassessment",
+      text: "Temporary abdominal closure after initial resection allows second-look laparotomy at 24–48h to reassess bowel viability. Nearly 40% of second-look operations require further resection — but in this case, revascularization-first strategy meant no additional bowel was lost.",
+    },
+    {
+      title: "Minimizing short bowel syndrome",
+      text: "Every centimeter of bowel preserved matters. Extensive resection leads to short bowel syndrome requiring long-term TPN. By restoring perfusion first, borderline segments may recover — avoiding irreversible resection and preserving intestinal length.",
+    },
+  ],
+  outcome:
+    "Patient survived. 60cm resected at initial laparotomy. Second-look at 48h: no further resection needed, anastomosis performed. Discharged on dual antiplatelet therapy (aspirin + clopidogrel) for in-stent restenosis prevention.",
+  protocol: {
+    drug: "6mm × 80mm LifeStent Solo (self-expanding stent)",
+    timeToRecanalization: "59 minutes (puncture to recanalization)",
+    anticoagulation: "Dual antiplatelet: aspirin 100mg daily + clopidogrel 75mg daily",
+  },
 };
